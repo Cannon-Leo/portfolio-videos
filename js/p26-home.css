@@ -16,4 +16,10 @@ html[data-theme=light] .proof-rail_logo{filter:brightness(0)}
 .proof-rail_num{font-size:1.125rem;font-weight:600;color:var(--_portfolio-2026---theme--accent-text)}
 .proof-rail_text{color:var(--_portfolio-2026---theme--text-primary)}
 @media (max-width:767px){.proof-rail_track{gap:2.5rem}.proof-rail_logo{height:calc(1.5rem*var(--p26-s,1));max-width:calc(7rem*var(--p26-s,1))}}
-@media (prefers-reduced-motion:reduce){.proof-rail_track{animation:none;flex-wrap:wrap;justify-content:center;width:auto;row-gap:1.5rem}.proof-rail_item[aria-hidden=true]{display:none}.proof-rail_mask{-webkit-mask-image:none;mask-image:none}}
+/* Touch and keyboard friendly: the dot pulses so people notice it; the result fades in; bigger tap area on touch screens */
+.proof-rail_item[data-result]::after{animation:p26dot 2.4s ease-out infinite}
+@keyframes p26dot{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--_portfolio-2026---theme--accent) 60%,transparent)}70%,100%{box-shadow:0 0 0 .5rem transparent}}
+.proof-rail_result.is-swap{animation:p26swap .35s ease-out}
+@keyframes p26swap{from{opacity:0;transform:translateY(.375rem)}}
+@media (hover:none),(pointer:coarse){.proof-rail_item{padding:.5rem}.proof-rail_item[data-result]::after{top:.25rem;right:-.25rem}}
+@media (prefers-reduced-motion:reduce){.proof-rail_item[data-result]::after,.proof-rail_result.is-swap{animation:none}.proof-rail_track{animation:none;flex-wrap:wrap;justify-content:center;width:auto;row-gap:1.5rem}.proof-rail_item[aria-hidden=true]{display:none}.proof-rail_mask{-webkit-mask-image:none;mask-image:none}}

@@ -23,3 +23,9 @@ html[data-theme=light] .proof-rail_logo{filter:brightness(0)}
 @keyframes p26swap{from{opacity:0;transform:translateY(.375rem)}}
 @media (hover:none),(pointer:coarse){.proof-rail_item{padding:.5rem}.proof-rail_item[data-result]::after{top:.25rem;right:-.25rem}}
 @media (prefers-reduced-motion:reduce){.proof-rail_item[data-result]::after,.proof-rail_result.is-swap{animation:none}.proof-rail_track{animation:none;flex-wrap:wrap;justify-content:center;width:auto;row-gap:1.5rem}.proof-rail_item[aria-hidden=true]{display:none}.proof-rail_mask{-webkit-mask-image:none;mask-image:none}}
+
+/* Value curtains now cover the whole section_value, edge to edge: the section is at least one screen tall, content sits centred, and extra bottom padding keeps the cards well inside the curtains */
+.section_value{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;overflow:clip}
+.section_value>.padding-global.padding-section-large{padding-bottom:10rem}
+@media (max-width:991px){.section_value>.padding-global.padding-section-large{padding-bottom:8rem}}
+@media (max-width:767px){.section_value>.padding-global.padding-section-large{padding-bottom:6rem}}
